@@ -1,0 +1,597 @@
+/* Author: Georgi Asenov */
+
+/* results.css */
+
+/* Root and global styles */
+
+/* Prithvi, D. (2021). Pure CSS Shooting Star Animation Effect. [online] Codepen.io. Available at: https://codepen.io/delroyprithvi/pen/LYyJROR [Accessed 4 Sep. 2025].*/
+:root {
+    --stroke: rgba(245, 245, 245, 0.1);
+    --muted: #a0a0a0;
+    --bmw-blue: #4a90e2;
+    --tesla-red: #cc0000;
+    --gm-dark-blue: #003087;
+    --silver-grey: #b0b7c0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header (subtle gradient) */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: saturate(1.2) blur(6px);
+    background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    border-bottom: 1px solid var(--stroke);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+/* Heading styles for Jura font */
+h1, h2 {
+    font-family: 'Jura', sans-serif;
+}
+
+.navigation a {
+    font-family: 'Jura', sans-serif;
+}
+
+.brand {
+    margin: 0;
+    padding: 18px 0;
+    letter-spacing: .12em;
+    font-weight: 700;
+    font-size: clamp(14px, 1.4vw, 18px);
+    text-transform: uppercase;
+}
+
+.navigation ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navigation a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #4a90e2;
+}
+
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Main Styles */
+main {
+    flex: 1;
+    background-color: #000;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Starry Background Animation */
+.star-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+}
+
+.star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1), 0 0 0 8px rgba(255, 255, 255, 0.1), 0 0 20px rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    animation: animateStar 3.7s linear infinite;
+}
+
+.star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent);
+}
+
+@keyframes animateStar {
+    0%, 32.43% {
+        opacity: 0;
+        transform: rotate(315deg) translateX(0);
+    }
+    40.54% {
+        opacity: 1;
+        transform: rotate(315deg) translateX(0);
+    }
+    86.49% {
+        opacity: 1;
+        transform: rotate(315deg) translateX(-800px);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(315deg) translateX(-1000px);
+    }
+}
+
+.star:nth-child(1) {
+    top: 0;
+    right: 0;
+    left: initial;
+    animation-delay: 0s;
+    animation-duration: 1.7s;
+}
+
+.star:nth-child(2) {
+    top: 0;
+    right: 80px;
+    left: initial;
+    animation-delay: 0.2s;
+    animation-duration: 3.7s;
+}
+
+.star:nth-child(3) {
+    top: 80px;
+    right: 0;
+    left: initial;
+    animation-delay: 0.4s;
+    animation-duration: 2.7s;
+}
+
+.star:nth-child(4) {
+    top: 0;
+    right: 180px;
+    left: initial;
+    animation-delay: 0.6s;
+    animation-duration: 2.2s;
+}
+
+.star:nth-child(5) {
+    top: 0;
+    right: 400px;
+    left: initial;
+    animation-delay: 0.8s;
+    animation-duration: 3.2s;
+}
+
+.star:nth-child(6) {
+    top: 0;
+    right: 600px;
+    left: initial;
+    animation-delay: 1s;
+    animation-duration: 3.7s;
+}
+
+.star:nth-child(7) {
+    top: 300px;
+    right: 0;
+    left: initial;
+    animation-delay: 1.2s;
+    animation-duration: 2.45s;
+}
+
+.star:nth-child(8) {
+    top: 0;
+    right: 700px;
+    left: initial;
+    animation-delay: 1.4s;
+    animation-duration: 1.95s;
+}
+
+.star:nth-child(9) {
+    top: 0;
+    right: 1000px;
+    left: initial;
+    animation-delay: 0.75s;
+    animation-duration: 2.95s;
+}
+
+.star:nth-child(10) {
+    top: 0;
+    right: 450px;
+    left: initial;
+    animation-delay: 2.75s;
+    animation-duration: 3.45s;
+}
+
+/* Banner Styles */
+.banner {
+    background-color: #000;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 4;
+}
+
+.banner-content h1 {
+    font-size: 2.8rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    opacity: 0;
+    animation: fadeInSlideUp 1.2s ease-out forwards 0.5s;
+}
+
+.banner-content p {
+    font-size: 1.3rem;
+    font-weight: 300;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #e0e0e0;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+    opacity: 0;
+    animation: fadeInSlideUp 1.2s ease-out forwards 0.7s;
+}
+
+/* Fade-in and slide-up animation */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Info Sections Styles */
+.info-sections {
+    padding: 2rem;
+    position: relative;
+    z-index: 3;
+}
+
+.info-section {
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    z-index: 4;
+}
+
+.info-section.bmw {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(7, 115, 204, 0.7));
+}
+
+.info-section.tesla {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(204, 0, 0, 0.7));
+}
+
+.info-section.gm {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 48, 135, 0.7));
+}
+
+.info-section.mercedes {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(37, 37, 37, 0.7));
+}
+
+.info-section.toyota {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(176, 183, 192, 0.7));
+}
+
+.info-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-image {
+    flex: 0 0 auto;
+    text-align: center;
+    max-width: 300px;
+}
+
+.pulsing-image {
+    width: 100%;
+    max-width: 300px;
+    max-height: 200px;
+    height: auto;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pulsing-image.animating {
+    animation: invitingPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes invitingPulse {
+    0% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.3), 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    50% {
+        transform: scale(1.08) rotate(2deg);
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.6), 0 0 30px rgba(255, 255, 255, 0.3);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.3), 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+}
+
+.pulsing-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.4);
+}
+
+.company-name {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-transform: uppercase;
+    font-family: 'Jura', sans-serif;
+}
+
+.info-text {
+    flex: 1;
+    overflow: hidden;
+}
+
+.expandable-heading {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: #fff;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+    overflow: hidden;
+    font-family: 'Jura', sans-serif;
+}
+
+.expandable-heading.active {
+    max-height: 100px;
+    opacity: 1;
+}
+
+.rating-score {
+    padding: 0.2rem 0.5rem;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    font-family: 'Jura', sans-serif;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+    overflow: hidden;
+}
+
+.rating-score.active {
+    max-height: 50px;
+    opacity: 1;
+}
+
+.rating-score.hidden {
+    max-height: 0;
+    opacity: 0;
+}
+
+.expandable-content {
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+    overflow: hidden;
+    font-family: 'Jura', sans-serif;
+}
+
+.expandable-content.active {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.info-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    color: #fff;
+    border: none;
+    border-radius: 0;
+    font-size: 0.9rem;
+    font-family: 'Jura', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bmw-button {
+    background: linear-gradient(90deg, #0b4e9b, #000);
+}
+
+.bmw-button:hover {
+    background: linear-gradient(90deg, #000, #0b4e9b);
+    transform: scale(1.05);
+}
+
+.tesla-button {
+    background: linear-gradient(90deg, #660000, #000);
+}
+
+.tesla-button:hover {
+    background: linear-gradient(90deg, #000, #660000);
+    transform: scale(1.05);
+}
+
+.gm-button {
+    background: linear-gradient(90deg, #000b20, #000);
+}
+
+.gm-button:hover {
+    background: linear-gradient(90deg, #000, #000b20);
+    transform: scale(1.05);
+}
+
+.mercedes-button {
+    background: linear-gradient(90deg, #2c3035, #000);
+}
+
+.mercedes-button:hover {
+    background: linear-gradient(90deg, #000, #2c3035);
+    transform: scale(1.05);
+}
+
+.toyota-button {
+    background: linear-gradient(90deg, #2c3035, #000);
+}
+
+.toyota-button:hover {
+    background: linear-gradient(90deg, #000, #2c3035);
+    transform: scale(1.05);
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--stroke);
+    text-align: center;
+    width: 100%;
+    background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    margin-top: auto;
+}
+
+.site-footer .container {
+    padding: 22px 0;
+    color: var(--muted);
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 0 1rem;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    }
+
+    .navigation.active {
+        display: block;
+    }
+
+    .navigation ul {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .banner {
+        padding: 2rem 1rem;
+    }
+
+    .banner-content h1 {
+        font-size: 2rem;
+    }
+
+    .banner-content p {
+        font-size: 1rem;
+    }
+
+    .info-content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .info-image {
+        max-width: 200px;
+    }
+
+    .pulsing-image {
+        max-width: 200px;
+        max-height: 150px;
+    }
+
+    .info-text {
+        text-align: center;
+    }
+
+    .expandable-heading {
+        font-size: 1.5rem;
+    }
+
+    .info-button {
+        padding: 0.5rem 1rem;
+    }
+
+    .star:nth-child(9),
+    .star:nth-child(10) {
+        right: 10%;
+    }
+}

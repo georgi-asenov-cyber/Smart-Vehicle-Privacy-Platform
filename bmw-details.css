@@ -1,0 +1,518 @@
+/* Author: Georgi Asenov */
+
+/* bmw-details.css */
+
+/* Root and global styles */
+
+/* Prithvi, D. (2021). Pure CSS Shooting Star Animation Effect. [online] Codepen.io. Available at: https://codepen.io/delroyprithvi/pen/LYyJROR [Accessed 4 Sep. 2025].*/
+:root {
+    --stroke: rgba(245, 245, 245, 0.1);
+    --muted: #a0a0a0;
+    --tesla-red: #cc0000;
+    --tesla-green: #00cc00;
+    --bmw-blue: #0773cc; /* Derived from rgba(7, 115, 204, 0.7) */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #000;
+    color: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   Header (subtle gradient)
+   ========================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: saturate(1.2) blur(6px);
+    background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    border-bottom: 1px solid var(--stroke);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+/* Heading styles for Jura font */
+h1, h2 {
+    font-family: 'Jura', sans-serif;
+}
+
+.navigation a {
+    font-family: 'Jura', sans-serif;
+}
+
+.brand {
+    margin: 0;
+    padding: 18px 0;
+    letter-spacing: .12em;
+    font-weight: 700;
+    font-size: clamp(14px, 1.4vw, 18px);
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.navigation ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navigation a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #4a90e2;
+}
+
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Banner Styles */
+.banner {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(7, 115, 204, 0.7));
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.banner-content h1 {
+    font-size: 4rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: #cbdae6de;
+    font-family: 'Jura', sans-serif;
+    text-shadow: 0 0 8px rgba(65, 65, 65, 0.3);
+    opacity: 0;
+    animation: fadeInSlideUp 1.2s ease-out forwards 0.5s;
+}
+
+.banner-image {
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    opacity: 0;
+    animation: fadeInSlideUp 1.2s ease-out forwards 0.7s;
+}
+
+/* Fade-in and slide-up animation */
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Shooting Star Styles */
+.star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    animation: animateStar 1.5s linear infinite 1.2s;
+    background: #fff;
+    z-index: 2;
+    opacity: 0;
+}
+
+.star::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 1px;
+    background: linear-gradient(90deg, #fff, transparent);
+}
+
+@keyframes animateStar {
+    0% {
+        opacity: 0;
+        transform: rotate(315deg) translateX(0);
+    }
+    32.43% {
+        opacity: 0;
+        transform: rotate(315deg) translateX(0);
+    }
+    40.54% {
+        opacity: 1;
+        transform: rotate(315deg) translateX(0);
+    }
+    86.49% {
+        opacity: 1;
+        transform: rotate(315deg) translateX(-800px);
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(315deg) translateX(-1000px);
+    }
+}
+
+.star:nth-child(1) {
+    top: 0;
+    right: 0;
+    left: initial;
+    animation-delay: 1.2s;
+    animation-duration: 1.7s;
+}
+
+.star:nth-child(2) {
+    top: 0;
+    right: 80px;
+    left: initial;
+    animation-delay: 1.4s;
+    animation-duration: 3.7s;
+}
+
+.star:nth-child(3) {
+    top: 80px;
+    right: 0;
+    left: initial;
+    animation-delay: 1.6s;
+    animation-duration: 2.7s;
+}
+
+.star:nth-child(4) {
+    top: 0;
+    right: 180px;
+    left: initial;
+    animation-delay: 1.8s;
+    animation-duration: 2.2s;
+}
+
+.star:nth-child(5) {
+    top: 0;
+    right: 400px;
+    left: initial;
+    animation-delay: 2.0s;
+    animation-duration: 3.2s;
+}
+
+.star:nth-child(6) {
+    top: 0;
+    right: 600px;
+    left: initial;
+    animation-delay: 2.2s;
+    animation-duration: 3.7s;
+}
+
+.star:nth-child(7) {
+    top: 300px;
+    right: 0;
+    left: initial;
+    animation-delay: 1.2s;
+    animation-duration: 2.45s;
+}
+
+.star:nth-child(8) {
+    top: 0;
+    right: 700px;
+    left: initial;
+    animation-delay: 1.4s;
+    animation-duration: 1.95s;
+}
+
+.star:nth-child(9) {
+    top: 0;
+    right: 1000px;
+    left: initial;
+    animation-delay: 1.95s;
+    animation-duration: 2.95s;
+}
+
+.star:nth-child(10) {
+    top: 0;
+    right: 450px;
+    left: initial;
+    animation-delay: 3.95s;
+    animation-duration: 3.45s;
+}
+
+/* Main Sections */
+main {
+    flex: 1;
+}
+
+.section {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1200px;
+    width: 100%;
+    gap: 4rem;
+    z-index: 3;
+}
+
+.section-content.reverse {
+    flex-direction: row-reverse;
+}
+
+.section-content .text {
+    flex: 1;
+    max-width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.section-content h2 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    font-family: 'Jura', sans-serif;
+}
+
+.section-content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+.section-content img {
+    flex: 1;
+    max-width: 50%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.rating-score {
+    flex: 1;
+    max-width: 50%;
+    font-size: 6rem;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
+    font-family: 'Jura', sans-serif;
+    text-align: center;
+    color: #fff;
+}
+
+.section-button {
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.section-button:hover {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(204, 0, 0, 0.7));
+    transform: scale(1.05);
+}
+
+.recommendation-button {
+    background: linear-gradient(135deg, rgba(0, 204, 0, 0.7), rgba(0, 0, 0, 0.9));
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.recommendation-button:hover {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(0, 204, 0, 0.7));
+    transform: scale(1.05);
+}
+
+/* Center content for sections 2, 3, 4, 5 */
+.section-2 .section-content .text,
+.section-3 .section-content .text,
+.section-4 .section-content .text,
+.section-5 .section-content .text,
+.section-6 .section-content .text {
+    max-width: 80%;
+    align-items: center;
+    text-align: center;
+}
+
+/* Alternating Background Colors */
+.section-1 {
+    background-color: #000;
+    border-top: 1px solid rgba(245, 245, 245, 0.3);
+    border-bottom: 1px solid rgba(245, 245, 245, 0.3);
+}
+
+.section-2 {
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
+}
+
+.section-3 {
+    background-color: #000;
+}
+
+.section-4 {
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
+}
+
+.section-5 {
+    background-color: #000;
+}
+
+.section-6 {
+    background: linear-gradient(135deg, rgba(204, 0, 0, 0.7), rgba(0, 0, 0, 0.9));
+}
+
+/* =========================
+   Footer (subtle gradient)
+   ========================= */
+.site-footer {
+    border-top: 1px solid var(--stroke);
+    text-align: center;
+    width: 100%;
+    background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    margin-top: auto;
+}
+
+.site-footer .container {
+    padding: 22px 0;
+    color: var(--muted);
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 0 1rem;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    }
+
+    .navigation.active {
+        display: block;
+    }
+
+    .navigation ul {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .banner {
+        padding: 2rem 1rem;
+    }
+
+    .banner-content h1 {
+        font-size: 2rem;
+    }
+
+    .banner-image {
+        max-width: 300px;
+    }
+
+    .section-content,
+    .section-content.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .section-content .text {
+        max-width: 100%;
+        align-items: center;
+    }
+
+    .section-content img,
+    .section-content .rating-score {
+        max-width: 100%;
+        margin: 2rem 0;
+    }
+
+    .rating-score {
+        font-size: 4rem;
+        padding: 0.8rem 1.5rem;
+    }
+}

@@ -1,0 +1,153 @@
+<!-- Author: Georgi Asenov -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Results</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Jura&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="results.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Jura:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="brand">OEM TRUST LEVEL</h1>
+    <nav class="navigation">
+             <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="methodology.html">METHODOLOGY</a></li>
+                <li><a href="pics/PIA-Smart Vehicles.pdf">PIA-ACESS</a></li>
+            </ul>
+    </nav>
+    <button class="burger-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+    <div class="star-container">
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+      <div class="star"></div>
+    </div>
+    <section class="banner">
+      <div class="banner-star-container">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+      </div>
+      <div class="banner-content">
+        <h1>Survey Results</h1>
+        <p>View the trust levels from the survey on vehicle manufacturers handling driving data.</p>
+      </div>
+    </section>
+
+    <section class="info-sections">
+      <div class="info-section tesla">
+        <div class="info-content">
+          <div class="info-image">
+            <img src="pics/tesla2.png" alt="Tesla" class="pulsing-image">
+            <p class="company-name">Tesla</p>
+          </div>
+          <div class="info-text">
+            <p class="rating-score hidden" id="tesla-score">Trust Level: Loading...</p>
+            <h2 class="expandable-heading">Tesla Description</h2>
+            <div class="expandable-content">
+              <p>Tesla is an American electric vehicle manufacturer known for its innovation and sustainability.</p>
+              <a href="recom.html" class="info-button tesla-button">Improve Trust</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section gm">
+        <div class="info-content">
+          <div class="info-image">
+            <img src="pics/gm2.png" alt="General Motors" class="pulsing-image">
+            <p class="company-name">General Motors</p>
+          </div>
+          <div class="info-text">
+            <p class="rating-score hidden" id="gm-score">Trust Level: Loading...</p>
+            <h2 class="expandable-heading">General Motors Description</h2>
+            <div class="expandable-content">
+              <p>General Motors is an American automaker known for its diverse vehicle lineup and innovation.</p>
+              <a href="recom.html" class="info-button gm-button">Improve Trust</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section mercedes">
+        <div class="info-content">
+          <div class="info-image">
+            <img src="pics/mercedes2.png" alt="Mercedes" class="pulsing-image">
+            <p class="company-name">Mercedes-Benz</p>
+          </div>
+          <div class="info-text">
+            <p class="rating-score hidden" id="mercedes-score">Trust Level: Loading...</p>
+            <h2 class="expandable-heading">Mercedes-Benz Description</h2>
+            <div class="expandable-content">
+              <p>Mercedes-Benz is a German luxury automaker renowned for its elegance and advanced technology.</p>
+              <a href="recom.html" class="info-button mercedes-button">Improve Trust</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section bmw">
+        <div class="info-content">
+          <div class="info-image">
+            <img src="pics/bmw2.png" alt="BMW" class="pulsing-image">
+            <p class="company-name">BMW</p>
+          </div>
+          <div class="info-text">
+            <p class="rating-score hidden" id="bmw-score">Trust Level: Loading...</p>
+            <h2 class="expandable-heading">BMW Description</h2>
+            <div class="expandable-content">
+              <p>BMW is a German luxury vehicle manufacturer known for its performance and innovation.</p>
+              <a href="recom.html" class="info-button bmw-button">Improve Trust</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section toyota">
+        <div class="info-content">
+          <div class="info-image">
+            <img src="pics/toyota2.png" alt="Toyota" class="pulsing-image">
+            <p class="company-name">Toyota</p>
+          </div>
+          <div class="info-text">
+            <p class="rating-score hidden" id="toyota-score">Trust Level: Loading...</p>
+            <h2 class="expandable-heading">Toyota Description</h2>
+            <div class="expandable-content">
+              <p>Toyota is a Japanese automaker known for its reliability and hybrid technology.</p>
+              <a href="recom.html" class="info-button toyota-button">Improve Trust</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> S5417512</p>
+    </div>
+  </footer>
+
+  <script src="results.js"></script>
+</body>
+</html>

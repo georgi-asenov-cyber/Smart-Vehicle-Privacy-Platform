@@ -1,0 +1,273 @@
+/* Author: Georgi Asenov */
+
+/* methodology.css */
+
+/* Root and global styles */
+
+/* Prithvi, D. (2021). Pure CSS Shooting Star Animation Effect. [online] Codepen.io. Available at: https://codepen.io/delroyprithvi/pen/LYyJROR [Accessed 4 Sep. 2025].*/
+:root {
+    --stroke: rgba(245, 245, 245, 0.1);
+    --muted: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0a0f1f; /* Blue background matching header/footer gradient */
+    color: #fff;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================
+   Header (subtle gradient)
+   ========================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: saturate(1.2) blur(6px);
+    background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    border-bottom: 1px solid var(--stroke);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+/* Heading styles for Jura font */
+h1, h2 {
+    font-family: 'Jura', sans-serif;
+}
+
+.navigation a {
+    font-family: 'Jura', sans-serif;
+}
+
+.brand {
+    margin: 0;
+    padding: 18px 0;
+    letter-spacing: .12em;
+    font-weight: 700;
+    font-size: clamp(14px, 1.4vw, 18px);
+    text-transform: uppercase;
+}
+
+.navigation ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navigation a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #4a90e2;
+}
+
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger-menu span {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.burger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Main Sections */
+main {
+    flex: 1;
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 1200px;
+    width: 100%;
+    gap: 4rem;
+    z-index: 3;
+}
+
+.section-content.reverse {
+    flex-direction: row-reverse;
+}
+
+.section-content .text {
+    flex: 1;
+    max-width: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.section-content h2 {
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.section-content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+}
+
+.section-content img {
+    flex: 1;
+    max-width: 50%;
+    height: auto;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.section-button {
+    background: linear-gradient(90deg, #000 0%, #0a0f1f 100%);
+    color: #fff;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.section-button:hover {
+    background: linear-gradient(90deg, #0a0f1f 0%, #000 100%);
+    transform: scale(1.05);
+}
+
+/* Alternating Background Colors */
+.section-1 {
+    background-color: #0a0f1f;
+}
+
+.section-2 {
+    background-color: #fff; /* White background for second section */
+    color: #000; /* Black text for second section */
+}
+
+.section-2 .text h2,
+.section-2 .text p {
+    color: #000; /* Ensure text is black for readability */
+}
+
+.section-3 {
+    background-color: #0a0f1f;
+}
+
+/* =========================
+   Footer (matches header gradient)
+   ========================= */
+.site-footer {
+    border-top: 1px solid var(--stroke);
+    text-align: center;
+    width: 100%;
+    background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    margin-top: auto;
+}
+
+.site-footer .container {
+    padding: 22px 0;
+    color: var(--muted);
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+    .site-header {
+        padding: 0 1rem;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, #000 0%, #0a0f1f 50%, #000 100%);
+    }
+
+    .navigation.active {
+        display: block;
+    }
+
+    .navigation ul {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .burger-menu {
+        display: flex;
+    }
+
+    .section-content,
+    .section-content.reverse {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .section-content .text {
+        max-width: 100%;
+        align-items: center;
+    }
+
+    .section-content img {
+        max-width: 100%;
+        margin: 2rem 0;
+    }
+
+    .section-content h2 {
+        font-size: 2rem;
+    }
+
+    .section-content p {
+        font-size: 1rem;
+    }
+}
